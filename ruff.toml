@@ -1,0 +1,11 @@
+# Ruff config for the VM gate suite.
+# target-version matches the laptop's Python 3.11, not the VM's 3.12,
+# so code the gate passes will also parse under the laptop interpreter.
+target-version = "py311"
+# Gate on real bugs only (E = pycodestyle errors, F = pyflakes). The
+# style rules (BLE blind-except, SIM, UP, S, PLW) are advisory here:
+# the widget deliberately catches broadly in UI callbacks, and a gate
+# that fails on style gets ignored. Fix style findings by hand when
+# they are real, not by failing the deploy.
+[lint]
+select = ["E", "F"]
